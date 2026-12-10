@@ -24,7 +24,7 @@ import (
 
 	apiv1 "k8s.io/api/core/v1"
 
-	"gopkg.in/yaml.v3"
+	"go.yaml.in/yaml/v3"
 )
 
 type Config struct {
