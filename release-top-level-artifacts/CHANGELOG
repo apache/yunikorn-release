@@ -15,6 +15,181 @@
 # limitations under the License.
 #
 
-****
-Replace this with the jira release notes
-****
+
+Release Notes - Apache YuniKorn - Version 1.11.0
+
+** Sub-task
+    * [YUNIKORN-3236] - Inter Queue Preemption: Improve victim selection algorithm
+    * [YUNIKORN-3237] - DS Preemption: Improve victim selection algorithm
+    * [YUNIKORN-3353] - Keep only pending asks in sortedRequests
+    * [YUNIKORN-3390] - Sync DRA Informers
+    * [YUNIKORN-3392] - DRA Bindings using appropriate K8s Plugins
+    * [YUNIKORN-3411] - Application write lock held across the RM release round trip
+    * [YUNIKORN-3413] - Wildcard limit config read without the manager lock on scheduling paths
+    * [YUNIKORN-3414] - Manager reaches into user/group tracker internals without the tracker lock
+    * [YUNIKORN-3417] - RM event replies are unbuffered sends made under the ClusterContext write lock
+    * [YUNIKORN-3421] - shouldAppRelease drops the task lock inside an FSM callback: deadlock with a concurrent task event
+    * [YUNIKORN-3422] - SchedulerCache node-list getters populate their cache under the read lock
+    * [YUNIKORN-3423] - postAppAccepted reads taskGroups and taskMap without the application lock
+    * [YUNIKORN-3424] - createAppPlaceholders walks the application task map without the application lock
+    * [YUNIKORN-3425] - Admission controller serving goroutine reads the server field Shutdown nils
+    * [YUNIKORN-3427] - flushReleaseableTasks removes from the context map and reads task state under the application lock only
+    * [YUNIKORN-3428] - Application.taskMap read without the lock from String() and AreAllTasksTerminated
+    * [YUNIKORN-3442] - [Core] Preemptor ask may never be scheduled when encountering pod anti-affinity
+    * [YUNIKORN-3449] - [Core] Preemption falsely aborts and starves large asks by ignoring node available capacity in shortfall check
+    * [YUNIKORN-3450] - [Core] False preemption shortfall aborts queue preemption and starves large tasks despite sufficient guaranteed quota
+    * [YUNIKORN-3455] - Add K8s 1.37 to the e2e tests in CI
+    * [YUNIKORN-3456] - K8s 1.37 API changes in Shim
+    * [YUNIKORN-3458] - [Core] Premature victim loop termination in calculateVictimsByNode starves preemption
+    * [YUNIKORN-3459] - [Core] Decouple ask queue quota accounting from victim sizes in calculateVictimsByNode
+    * [YUNIKORN-3463] - [Core] Premature loop abort in calculateAdditionalVictims starves preemption
+    * [YUNIKORN-3464] - [k8shim] PreemptionFilter fails for affinity and topology predicates due to stale CycleState
+    * [YUNIKORN-3478] - [Core] Decouple ask queue quota accounting from victim sizes in calculateAdditionalVictims
+    * [YUNIKORN-3485] - Remove unused UpdatePod from the shim KubeClient
+    * [YUNIKORN-3487] - Cancel pod condition updates on shim shutdown
+    * [YUNIKORN-3501] - [Core] Account for node available resource during victim selection in RequiredNodePreemptor.GetVictims
+    * [YUNIKORN-3502] - [Core] Skip allocations not contributing to remaining shortfall in RequiredNodePreemptor.GetVictims
+    * [YUNIKORN-3506] - [Core] Fix child queue preemptable resource calculation in quota preemption
+    * [YUNIKORN-3515] - [Core] Fix multi-application victim overwrite and ghost notifications in quota preemption
+    * [YUNIKORN-3531] - Populate Preemption Policy & Non-Preemptable Status for Foreign Pods 
+    * [YUNIKORN-3532] - Include Foreign Allocations in Required-Node Preemption
+    * [YUNIKORN-3533] - Include Foreign Allocations in Regular Node Preemption 
+    * [YUNIKORN-3534] - Delete the Foreign Pod in the Shim When Preempted
+    * [YUNIKORN-3584] - DRA bind failure can skip Unreserve, and Unreserve can deadlock with a pod update
+    * [YUNIKORN-3590] - Avoid copying sortedRequests on every tryAllocate call
+    * [YUNIKORN-3599] - Devices stay allocated when a DRA pod is deleted during the bind
+    * [YUNIKORN-3605] - Two pods can be given the same DRA device because Reserve runs after the core moves on
+    * [YUNIKORN-3606] - DRA Reserve, PreBind and Unreserve hold the context and cache locks during the plugin call
+    * [YUNIKORN-3607] - Scheduler exits when DRA PreBind handles a device with binding conditions
+    * [YUNIKORN-3625] - Update Preemption docs to include foreign pod preemption
+    * [YUNIKORN-3654] - Release notes for 1.11.0
+    * [YUNIKORN-3655] - Update website for 1.11.0
+    * [YUNIKORN-3656] - release artifact push
+    * [YUNIKORN-3664] - Exclude YuniKorn control-plane pods from foreign pod preemption in core
+
+
+
+** Bug
+    * [YUNIKORN-2133] - Incorrect app used resource in state dump
+    * [YUNIKORN-2989] - Orphan task generated during application state switch
+    * [YUNIKORN-3196] - license link throws error
+    * [YUNIKORN-3218] - application-id reusing concurrency issue: remove-add race condition
+    * [YUNIKORN-3230] - fail application when placeholder creation is rejected by LimitRange
+    * [YUNIKORN-3389] - Fix pre-existing broken anchors reported by pnpm build in versioned docs
+    * [YUNIKORN-3445] - SortAllocationsBasedOnAsk prioritizes originator and opted-out pods for preemption instead of protecting them
+    * [YUNIKORN-3452] - Node Preemption: Fix reversed penalty scores between originator and opted-out pods
+    * [YUNIKORN-3461] - Originator can have placeholder flag set
+    * [YUNIKORN-3462] - document the security@ mailing list
+    * [YUNIKORN-3466] - Reproducible build fails under podman due to unqualified golang image
+    * [YUNIKORN-3468] - Fix flaky quota-preemption e2e test
+    * [YUNIKORN-3470] - Flaky webservice shutdown caused by incomplete HTTP response body cleanup
+    * [YUNIKORN-3472] - Consistent appid and user checking
+    * [YUNIKORN-3480] - Weekly e2e fails on missing kind node images and a merged 1.37/1.36 matrix entry
+    * [YUNIKORN-3483] - Reinstate Partition state transitions
+    * [YUNIKORN-3488] - Flaky event-count assertions in scheduler_callback_test.go
+    * [YUNIKORN-3495] - Fix TestOriginatorPodAfterRestart after merging YUNIKORN-3461
+    * [YUNIKORN-3512] - Reject in-place resize of placeholder pods
+    * [YUNIKORN-3514] - Preemption node selection scores the wrong victims when calculateVictimsByNode reorders or filters them
+    * [YUNIKORN-3521] - TestFailReplacePlaceholder leaks its failing predicate plugin into later scheduler tests
+    * [YUNIKORN-3524] - Event-count unit tests fail when run on their own because the UGM keeps an old event system
+    * [YUNIKORN-3525] - Preemption predicate mock clears errors from other nodes, so tests can pass for the wrong reason
+    * [YUNIKORN-3530] - RemoveApplication does not clear allocatingAcceptedApps on parent queues
+    * [YUNIKORN-3536] - filteredCore.With() drops the per-logger level filter
+    * [YUNIKORN-3537] - [Shim] filteredCore.With() drops the per-logger level filter
+    * [YUNIKORN-3539] - Queue cleaner can remove a dynamic queue while AddApplication is placing an application in it
+    * [YUNIKORN-3540] - Application.GetAllPlaceholderData() returns the internal PlaceholderData objects
+    * [YUNIKORN-3544] - Gang with unplaceable placeholders freeze the whole cluster indefinitely
+    * [YUNIKORN-3545] - Placement rule filter type Deny in mixed case is treated as allow
+    * [YUNIKORN-3546] - Fair queue sorting uses another queue’s fair max after a swap
+    * [YUNIKORN-3547] - Queue cleaner can remove a dynamic queue while a completed application is being revived into it
+    * [YUNIKORN-3548] - Flaky test TestReplaceAllocationTracking: test helpers can generate duplicate allocation keys
+    * [YUNIKORN-3549] - Four pkg/webservice tests depend on global state left behind by other tests
+    * [YUNIKORN-3550] - Flaky tests TestReleaseAppAllocationInFailingState and TestEventWillNotBeLostWhenEventChannelIsFull
+    * [YUNIKORN-3551] - Shim logs "Failed to update cached node capacity" when the update succeeds
+    * [YUNIKORN-3554] - Queue details always show 0 for Max Running Apps and Running Apps
+    * [YUNIKORN-3555] - Capping runningApps at maxApplications lets a queue run more applications than its limit
+    * [YUNIKORN-3557] - Queue recreated by a revival does not get the limits from the application tags back
+    * [YUNIKORN-3559] - Flaky pkg/cache tests pick up events left behind by earlier tests
+    * [YUNIKORN-3560] - Selecting an e2e suite fails because flags come after the package list
+    * [YUNIKORN-3563] - Placeholder timeout panics on a pending real ask without placeholder data
+    * [YUNIKORN-3567] - Scheduler exits in e2e on the preemption lock-order false positive when the ask queue has no guarantee
+    * [YUNIKORN-3568] - Validate node and resource inputs before reviving completed applications
+    * [YUNIKORN-3571] - Update code to use Go internal UUID package 
+    * [YUNIKORN-3576] - Core sends a "Node added" event for a node that the partition rejected
+    * [YUNIKORN-3583] - Failed bind leaves a pod without volumes in the assumed cache
+    * [YUNIKORN-3585] - bypass user info checks by setting scheduler in spec
+    * [YUNIKORN-3588] - unbound read of POST data in /ws/v1/validate-conf
+    * [YUNIKORN-3593] - Pod that joins a rejected application before the shim removes it stays Pending
+    * [YUNIKORN-3595] - Client-Side ReDoS vulnerability in Web UI
+    * [YUNIKORN-3597] - StreamingLimiter bypass due to incorrect IP tracking 
+    * [YUNIKORN-3598] - QUEUE_MAX event of the root queue carries the previous max resource
+    * [YUNIKORN-3608] - PV and PVC assumptions are not reverted when the pod or node is deleted during the bind
+    * [YUNIKORN-3609] - Applications that complete or fail keep their entry in the app to queue mapping
+    * [YUNIKORN-3610] - Config reload drops the child template that a parent queue inherits from its parent
+    * [YUNIKORN-3611] - moveTerminatedApp can remove an application from its queue after a late ask revived it
+    * [YUNIKORN-3614] - Fix inverted isGuaranteedSet in preemptVictims debug log
+    * [YUNIKORN-3642] - Event stream sends no history when the requested count exceeds the events held in the ring buffer
+
+
+
+
+** Improvement
+    * [YUNIKORN-2251] - Add node instanceType to message when adding new node event
+    * [YUNIKORN-2730] - Using empty array to replace null EventRecords from /ws/v1/events/batch
+    * [YUNIKORN-2840] - sortQueues: fair max performance and correctness change
+    * [YUNIKORN-2940] - Handle placeholder pod create failure gracefully
+    * [YUNIKORN-3186] - Preemption Hardening Phase 3
+    * [YUNIKORN-3330] - Run predicate checks in Required node preemption
+    * [YUNIKORN-3433] - Send the plugin errors back to core for normal asks
+    * [YUNIKORN-3443] - Support Podman in release tools for building images and validation
+    * [YUNIKORN-3451] - replace subprocess call with run
+    * [YUNIKORN-3467] - Support podman for building web image
+    * [YUNIKORN-3469] - Document podman support for build and e2e
+    * [YUNIKORN-3473] - Support workload updates
+    * [YUNIKORN-3476] - Add a SECURITY.md pointing at security@yunikorn.apache.org
+    * [YUNIKORN-3482] - invalidate node cache list only if impacted
+    * [YUNIKORN-3486] - cleanup function parameter typing in release scripts
+    * [YUNIKORN-3504] - Foreign Pod Preemption
+    * [YUNIKORN-3517] - Document the preemption victim order in the user guide
+    * [YUNIKORN-3535] - Queue.IncPreemptingResource and DecPreemptingResource hold the queue lock while calling the parent
+    * [YUNIKORN-3541] - Fix golang.org/x/net v0.61.0 CVEs (CVE-2026-78661 & CVE-2026-97045)
+    * [YUNIKORN-3543] - Run "go fix" on source code
+    * [YUNIKORN-3553] - Run make target perf-tools as part of the pull request check
+    * [YUNIKORN-3570] - Break ties in the node preemption victim order by allocation key
+    * [YUNIKORN-3572] - Introducing "reviving" state for applications undergoing revive process
+    * [YUNIKORN-3589] - Order tied sibling queues by last allocation time
+    * [YUNIKORN-3592] - Compute application sort keys once per sort
+    * [YUNIKORN-3613] - Compute queue sort keys once per sort
+    * [YUNIKORN-3634] - bypass user info checks by setting scheduler in workload spec 
+
+** Test
+    * [YUNIKORN-3528] - Add e2e tests for application rejection
+    * [YUNIKORN-3529] - Add e2e tests for application completion and app ID reuse
+    * [YUNIKORN-3538] - Coverage of the priority check in the application sorters depends on map iteration order
+    * [YUNIKORN-3542] - [Shim] Coverage of the stop case in the async dispatch goroutine depends on timing
+    * [YUNIKORN-3562] - [Shim] Coverage of the unknown node return in registerNodesInternal depends on timing
+    * [YUNIKORN-3564] - Shim e2e SetClient hides kubeconfig path errors and two unit tests miss their intended checks
+
+
+** Task
+    * [YUNIKORN-2471] - Documentation update for max 0 queue resources
+    * [YUNIKORN-3106] - move perf-tools binary to build directory
+    * [YUNIKORN-3453] - Send the plugin errors back to core for preemption ask
+    * [YUNIKORN-3454] - [Umbrella] Kubernetes 1.37 support
+    * [YUNIKORN-3475] - Remove stack and fullstatedump redirects from routes
+    * [YUNIKORN-3484] - Update github actions to latest versions
+    * [YUNIKORN-3511] - Update go compiler version and net/x/http for CVE fixes
+    * [YUNIKORN-3522] - Update go_repro_vesion for CVE fixes
+    * [YUNIKORN-3523] - Update default pause image
+    * [YUNIKORN-3526] - Remove outdated quota.preemption.delay inheritance tip
+    * [YUNIKORN-3552] - unbound read of POST data by admission controller
+    * [YUNIKORN-3561] - Update committers on website
+    * [YUNIKORN-3573] - Update the go repro version to 1.27.4
+    * [YUNIKORN-3574] - Upgrade Node.js to 24.22.3 for CVE fixes
+    * [YUNIKORN-3624] - Overly permissive access control allow origin setting
+    * [YUNIKORN-3635] - Deprecate noLabelNamespaces and labelNamespaces filters
+    * [YUNIKORN-3652] - InformerFactory omits stripManagedFields
+    * [YUNIKORN-3653] - [UMBRELLA] YuniKorn 1.11.0 release efforts
+    * [YUNIKORN-3665] - Upgrade K8s dependencies to 1.37.4
+    * [YUNIKORN-3666] - Upgrade Go repro to 1.27.5
+

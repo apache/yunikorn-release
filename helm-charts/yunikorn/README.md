@@ -55,6 +55,8 @@ YuniKorn can be deployed with [helm-charts](https://artifacthub.io/packages/helm
 | 1.33.x              |    √     |
 | 1.34.x              |    √     |
 | 1.35.x              |    √     |
+| 1.36.x              |    √     |
+| 1.37.x              |    √     |
 
 ## Installing the chart
 ```
