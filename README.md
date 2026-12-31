@@ -18,6 +18,7 @@ limitations under the License.
 # Apache YuniKorn Release
 ----
 [![pre-commit](https://github.com/apache/yunikorn-release/actions/workflows/pre-commit.yml/badge.svg)](https://github.com/apache/yunikorn-release/actions/workflows/pre-commit.yml)
+[![Artifact Hub](https://img.shields.io/endpoint?url=https://artifacthub.io/badge/repository/yunikorn)](https://artifacthub.io/packages/search?repo=yunikorn)
 
 This project provides the instructions and tools needed to generate Apache YuniKorn release artifacts.
 Reference:

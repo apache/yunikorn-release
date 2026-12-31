@@ -27,7 +27,7 @@ Details on how to set up a full development environment can be found in [Buildin
 
 General requirement for building YuniKorn images from this release:
 * Make
-* Docker
+* Docker or podman
 
 ### Yunikorn Scheduler
 The scheduler and shim are build as one set of artifacts and have one requirement:
